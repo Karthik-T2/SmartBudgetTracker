@@ -1,12 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Budget Tracker</title>
-</head>
-<body>
-    <h1>Welcome to Smart Budget Tracker</h1>
-    <p>My First Flask Website</p>
-</body>
-</html>
+{% extends 'base.html' %} 
+{% block head %}{% endblock %} 
+{% block content %}
+<div class="content d-flex justify-content-center align-items-center min-vh-100">
+    <div class="">
+        <h1 class="text-center display-3 fw-bold">Smart Budget Tracker</h1>
+    <p class="text-center">
+        Manage your finances intelligently with AI-powered insights and predictions.
+    </p>
+    <div class="d-flex justify-content-center">
+        <a href="#" class="btn btn-primary">Get Started</a>
+    </div>
+    </div>
+</div>
+{% endblock %}
