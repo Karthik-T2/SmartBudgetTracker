@@ -1,19 +1,20 @@
-from flask import Flask, render_template
-from flask import Flask, request
+from flask import Flask
 from database.db import db
-from models.user import User
-from werkzeug.security import generate_password_hash, check_password_hash
-from flask import flash, redirect, url_for, session
 from routes.home import home
 from routes.auth import auth
 from routes.dashboard import dashboard
+from routes.expense import expense
+from routes.income import income
+from routes.transactions import transactions
 
 app = Flask(__name__)
 # Registering blueprint
 app.register_blueprint(home)
 app.register_blueprint(auth)
 app.register_blueprint(dashboard)
-
+app.register_blueprint(expense)
+app.register_blueprint(income)
+app.register_blueprint(transactions)
 
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///budget.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
