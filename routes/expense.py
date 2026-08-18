@@ -29,3 +29,54 @@ def add_expense():
         
 
     return render_template("add_expense.html")
+
+@expense.route("/expense/delete/<int:expense_id>")
+def delete_expense(expense_id):
+    if "user_id" not in session:
+        flash("Please log in first." "warning")
+        return redirect(url_for("auth.login"))
+
+    expense = Expense.query.filter_by(id = expense_id, user_id = session["user_id"]).first()
+
+    if expense is None:
+        flash("Expense not found.","danger")
+        return redirect(url_for("transactions.transaction_history"))
+
+    db.session.delete(expense)
+    db.session.commit()
+
+    flash("Expense deleted successfully.", "success")
+    return redirect(url_for("transactions.transaction_history"))
+
+@expense.route("/expense/edit/<int:expense_id>", methods = ['GET', 'POST'])
+def edit_expense(expense_id):
+    if "user_id" not in session:
+            flash("Please log in first.", "warning")
+            return redirect(url_for("auth.login"))
+    
+    expense = Expense.query.filter_by(id = expense_id, user_id = session["user_id"]).first()
+
+    if expense is None:
+        flash("Expense not found.","danger")
+        return redirect(url_for("transactions.transaction_history"))
+
+    if request.method == 'POST':
+        amount = request.form["amount"]
+        category = request.form["category"]
+        description = request.form["description"]
+        date = request.form["date"]
+        expense_date = datetime.strptime(date, "%Y-%m-%d").date()
+
+        expense.amount = amount
+        expense.category = category
+        expense.description = description
+        expense.date = expense_date
+
+        db.session.commit()
+
+        flash("Expense updated successfully!", "success")
+        return redirect(url_for("transactions.transaction_history"))
+
+    return render_template("edit_expense.html", expense = expense)
+    
+    

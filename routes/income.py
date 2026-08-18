@@ -28,3 +28,22 @@ def add_income():
         return redirect(url_for("dashboard.dashboard_page"))
 
     return render_template("add_income.html")
+
+@income.route("/income/delete/<int:income_id>")
+def delete_income(income_id):
+
+    if "user_id" not in session:
+        flash("Please log in first.","warning")
+        return redirect(url_for("auth.login"))
+
+    income = Income.query.filter_by(id = income_id, user_id = session["user_id"]).first()
+
+    if income is None:
+        flash("Income not found.", "danger")
+        return redirect(url_for("transactions.transaction_history"))
+
+    db.session.delete(income)
+    db.session.commit()
+
+    flash("Income deleted successfully!", "success")
+    return redirect(url_for("transactions.transaction_history"))

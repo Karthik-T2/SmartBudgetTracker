@@ -20,7 +20,8 @@ def transaction_history():
 
     for expense in expenses:
         transactions.append(
-            {
+            {   
+                "id": expense.id,
                 "date": expense.date,
                 "type": "Expense",
                 "category": expense.category,
@@ -32,6 +33,7 @@ def transaction_history():
     for income in incomes:
         transactions.append(
             {
+                "id": income.id,
                 "date": income.date,
                 "type": "Income",
                 "category": income.source,

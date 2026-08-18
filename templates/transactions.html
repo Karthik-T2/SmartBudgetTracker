@@ -20,6 +20,7 @@
                             <th>Category / Source</th>
                             <th>Description</th>
                             <th>Amount</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
 
@@ -35,10 +36,26 @@
 
                             <td>
                                 {% if transaction.type == "Expense" %}
-                                    -₹{{ transaction.amount }}
+                                -₹{{ transaction.amount }}
                                 {% else %}
-                                    +₹{{ transaction.amount }}
+                                +₹{{ transaction.amount }}
                                 {% endif %}
+                            </td>
+                            <td>
+                                {% if transaction.type == "Expense" %}
+                                <a href="{{ url_for('expense.delete_expense', expense_id = transaction.id )}}"
+                                    class="btn btn-sm btn-outline-danger">
+                                    Delete
+                                </a>
+                                <a href="{{ url_for('expense.edit_expense', expense_id = transaction.id) }}" class="btn btn-sm btn-outline-primary">
+                                    Edit
+                                </a>
+                                {% else %}
+                                <a href="{{ url_for('income.delete_income', income_id = transaction.id) }}"
+                                    class="btn btn-sm btn-outline-danger">
+                                    Delete
+                                </a>
+                                {% endif%}
                             </td>
                         </tr>
 
