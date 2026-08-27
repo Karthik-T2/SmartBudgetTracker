@@ -55,6 +55,12 @@
                                     class="btn btn-sm btn-outline-danger">
                                     Delete
                                 </a>
+
+                                <a href="{{ url_for('income.edit_income', income_id = transaction.id) }}"
+                                    class="btn btn-sm btn-outline-primary">
+                                    Edit
+                                </a>
+
                                 {% endif%}
                             </td>
                         </tr>

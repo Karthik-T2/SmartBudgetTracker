@@ -1,9 +1,10 @@
 from flask import Flask
+
 from database.db import db
-from routes.home import home
 from routes.auth import auth
 from routes.dashboard import dashboard
 from routes.expense import expense
+from routes.home import home
 from routes.income import income
 from routes.transactions import transactions
 

@@ -1,5 +1,6 @@
 from database.db import db
 
+
 class Income(db.Model):
 
     __tablename__ = "income"

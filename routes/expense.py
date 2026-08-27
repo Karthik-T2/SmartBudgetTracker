@@ -1,7 +1,9 @@
-from flask import Blueprint,render_template,request,redirect,url_for,session,flash
+from datetime import datetime
+
+from flask import Blueprint, flash, redirect, render_template, request, session, url_for
+
 from database.db import db
 from models.expense import Expense
-from datetime import datetime
 
 expense = Blueprint("expense",__name__)
 

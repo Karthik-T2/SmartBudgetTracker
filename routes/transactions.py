@@ -1,4 +1,5 @@
-from flask import Blueprint, render_template, url_for, redirect, flash, session
+from flask import Blueprint, flash, redirect, render_template, session, url_for
+
 from models.expense import Expense
 from models.income import Income
 
@@ -20,7 +21,7 @@ def transaction_history():
 
     for expense in expenses:
         transactions.append(
-            {   
+            {
                 "id": expense.id,
                 "date": expense.date,
                 "type": "Expense",

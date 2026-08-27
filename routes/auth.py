@@ -1,10 +1,8 @@
-from flask import render_template
-from flask import request
+from flask import Blueprint, flash, redirect, render_template, request, session, url_for
+from werkzeug.security import check_password_hash, generate_password_hash
+
 from database.db import db
 from models.user import User
-from werkzeug.security import generate_password_hash, check_password_hash
-from flask import flash, redirect, url_for, session
-from flask import Blueprint
 
 auth = Blueprint("auth",__name__)
 
