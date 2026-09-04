@@ -1,9 +1,11 @@
 from flask import Blueprint, flash, redirect, render_template, session, url_for
-
 from database.db import db
 from models.expense import Expense
 from models.income import Income
 from models.user import User
+from models.budget import Budget
+from datetime import date
+from sqlalchemy import extract
 
 dashboard = Blueprint("dashboard",__name__)
 
@@ -26,6 +28,40 @@ def dashboard_page():
     total_income = sum(income.amount for income in incomes )
     balance = total_income - total_expense
 
+    today = date.today()
+    current_year = today.year
+    current_month = today.month
+
+    monthly_expenses = Expense.query.filter(
+        Expense.user_id == user_id,
+        extract("year", Expense.date) == current_year,
+        extract("month", Expense.date) == current_month
+        ).all()
+
+    monthly_incomes = Income.query.filter(
+        Income.user_id == user_id,
+        extract("year", Income.date) == current_year,
+        extract("month", Income.date) == current_month
+        ).all()
+
+    monthly_expenses_total = sum(expense.amount for expense in monthly_expenses)
+    
+    monthly_category_total = {}
+    
+    for expense in monthly_expenses:
+        category = expense.category
+        
+        if category not in monthly_category_total:
+            monthly_category_total[category] = 0
+        monthly_category_total[category] += expense.amount
+    
+    monthly_categories = list(monthly_category_total.keys())
+    monthly_amounts = list(monthly_category_total.values())
+
+    monthly_income_total = sum(income.amount for income in monthly_incomes)
+
+    monthly_savings = monthly_income_total - monthly_expenses_total
+
     return render_template(
         "dashboard.html",
         user = user,
@@ -34,4 +70,12 @@ def dashboard_page():
         total_income = total_income,
         balance = balance,
         recent_expense = recent_expense,
-        recent_incomes = recent_incomes)
+        recent_incomes = recent_incomes,
+        monthly_expenses = monthly_expenses,
+        monthly_incomes = monthly_incomes,
+        monthly_expenses_total = monthly_expenses_total,
+        monthly_income_total = monthly_income_total,
+        monthly_savings = monthly_savings,
+        monthly_category_total = monthly_category_total,
+        monthly_categories = monthly_categories,
+        monthly_amounts = monthly_amounts)

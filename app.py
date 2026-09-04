@@ -7,6 +7,8 @@ from routes.expense import expense
 from routes.home import home
 from routes.income import income
 from routes.transactions import transactions
+from routes.budget import budget
+
 
 app = Flask(__name__)
 # Registering blueprint
@@ -16,6 +18,7 @@ app.register_blueprint(dashboard)
 app.register_blueprint(expense)
 app.register_blueprint(income)
 app.register_blueprint(transactions)
+app.register_blueprint(budget)
 
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///budget.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
