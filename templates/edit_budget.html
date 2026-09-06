@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h2>Edit Budget</h2>
+
+    <form method="POST">
+
+        <div class="mb-3">
+            <label for="category" class="form-label">Category</label>
+
+            <select name="category" id="category" class="form-select" required>
+                <option value="Food" {% if budget.category == "Food" %}selected{% endif %}>
+                    Food
+                </option>
+
+                <option value="Transport" {% if budget.category == "Transport" %}selected{% endif %}>
+                    Transport
+                </option>
+
+                <option value="Bills" {% if budget.category == "Bills" %}selected{% endif %}>
+                    Bills
+                </option>
+
+                <option value="Shopping" {% if budget.category == "Shopping" %}selected{% endif %}>
+                    Shopping
+                </option>
+
+                <option value="Entertainment" {% if budget.category == "Entertainment" %}selected{% endif %}>
+                    Entertainment
+                </option>
+
+                <option value="Other" {% if budget.category == "Other" %}selected{% endif %}>
+                    Other
+                </option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="amount" class="form-label">Budget Amount</label>
+
+            <input
+                type="number"
+                name="amount"
+                id="amount"
+                class="form-control"
+                value="{{ budget.amount }}"
+                step="0.01"
+                min="0"
+                required
+            >
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Update Budget
+        </button>
+
+        <a href="{{ url_for('budget.add_budget') }}"
+           class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+</div>
+
+{% endblock %}

@@ -63,3 +63,31 @@ def delete_budget(budget_id):
     flash("Budget deleted successfully!", "success")
     return redirect(url_for("budget.add_budget"))
 
+@budget.route("/budget/edit/<int:budget_id>", methods = ["GET", "POST"])
+def edit_budget(budget_id):
+    
+    if "user_id" not in session:
+        flash("Please log in first.", "warning")
+        return redirect(url_for("auth.login"))
+    
+    budget = Budget.query.filter_by(id = budget_id, user_id = session["user_id"]).first()
+    
+    if budget is None:
+        flash("Budget not found.", "dandge")
+        return redirect(url_for("budget.add_budget"))
+    
+    if request.method == "POST":
+        category = request.form["category"]
+        amount = request.form["amount"]
+        
+        budget.category = category
+        budget.amount = amount
+        
+        db.session.commit()
+        
+        flash("Budget updated successfully.","success")
+        return redirect(url_for("budget.add_budget"))
+    
+    return render_template("edit_budget.html", budget = budget)
+        
+

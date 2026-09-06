@@ -1,189 +1,256 @@
 {% extends 'base.html' %} {% block content %}
 <div class="min-vh-100">
-    <!-- Income,Expense,Balance -->
-    <div class="container py-5">
-        <h1 class="mb-4">Welcome, {{ user.name }}!</h1>
+  <!-- Income,Expense,Balance -->
+  <div class="container py-5">
+    <h1 class="mb-4">Welcome, {{ user.name }}!</h1>
 
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="card shadow-sm border-1">
-                    <div class="card-body">
-                        <h6 class="text-muted">Total Income</h6>
-                        <h2 class="fw-bold">₹{{ total_income }}</h2>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="card shadow-sm border-1">
-                    <div class="card-body">
-                        <h6 class="text-muted">Total Expenses</h6>
-                        <h2 class="fw-bold">₹{{ total_expense }}</h2>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="card shadow-sm border-1">
-                    <div class="card-body">
-                        <h6 class="text-muted">Balance</h6>
-                        <h2 class="fw-bold">₹{{ balance }}</h2>
-                    </div>
-                </div>
-            </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card shadow-sm border-1">
+          <div class="card-body">
+            <h6 class="text-muted">Total Income</h6>
+            <h2 class="fw-bold">₹{{ total_income }}</h2>
+          </div>
         </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm border-1">
+          <div class="card-body">
+            <h6 class="text-muted">Total Expenses</h6>
+            <h2 class="fw-bold">₹{{ total_expense }}</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm border-1">
+          <div class="card-body">
+            <h6 class="text-muted">Balance</h6>
+            <h2 class="fw-bold">₹{{ balance }}</h2>
+          </div>
+        </div>
+      </div>
     </div>
-    <!-- Recent expense -->
-    <section class="container">
-        <div class="mt-5">
-            <h3 class="mb-3">Recent Expenses</h3>
+  </div>
+  <!-- Recent expense -->
+  <section class="container">
+    <div class="mt-5">
+      <h3 class="mb-3">Recent Expenses</h3>
 
-            <div class="card shadow-sm border-1">
-                <div class="card-body">
-                    <div class="table-responsive">
-                        <table class="table align-middle table-bordered">
-                            <thead>
-                                <tr>
-                                    <th>Date</th>
-                                    <th>Category</th>
-                                    <th>Description</th>
-                                    <th>Amount</th>
-                                </tr>
-                            </thead>
+      <div class="card shadow-sm border-1">
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table align-middle table-bordered">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Category</th>
+                  <th>Description</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
 
-                            <tbody>
-                                {% for expense in recent_expense %}
-                                <tr>
-                                    <td>{{ expense.date }}</td>
-                                    <td>{{ expense.category }}</td>
-                                    <td>{{ expense.description }}</td>
-                                    <td>₹{{ expense.amount }}</td>
-                                </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Recent income -->
-    <section class="container">
-        <div class="mt-5">
-            <h3 class="mb-3">Recent Incomes</h3>
-
-            <div class="card shadow-sm border-1">
-                <div class="card-body">
-                    <div class="table-responsive">
-                        <table class="table align-middle table-bordered">
-                            <thead>
-                                <tr>
-                                    <th>Date</th>
-                                    <th>Source</th>
-                                    <th>Description</th>
-                                    <th>Amount</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
-                                {% for income in recent_incomes %}
-                                <tr>
-                                    <td>{{ income.date }}</td>
-                                    <td>{{ income.source }}</td>
-                                    <td>{{ income.description }}</td>
-                                    <td>₹{{ income.amount }}</td>
-                                </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Monthly -->
-    <section class="container py-5">
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="card shadow-sm border-1">
-                    <div class="card-body">
-                        <h5>Monthly Income</h5>
-                        <h3>₹{{ monthly_income_total }}</h3>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="card shadow-sm border-1">
-                    <div class="card-body">
-                        <h5>Monthly Expenses</h5>
-                        <h3>₹{{ monthly_expenses_total }}</h3>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="card shadow-sm border-1">
-                    <div class="card-body">
-                        <h5>Monthly Savings</h5>
-                        <h3>₹{{ monthly_savings }}</h3>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Category Breakdown -->
-    <section class="container">
-        <div class="card mt-4 shadow-sm border-1">
-            <div class="card-body">
-                <h5>Monthly Expense Breakdown</h5>
-
-                {% for category, amount in monthly_category_total.items() %}
-                <div class="d-flex justify-content-between">
-                    <span>{{ category }}</span>
-                    <span>₹{{ amount }}</span>
-                </div>
+              <tbody>
+                {% for expense in recent_expense %}
+                <tr>
+                  <td>{{ expense.date }}</td>
+                  <td>{{ expense.category }}</td>
+                  <td>{{ expense.description }}</td>
+                  <td>₹{{ expense.amount }}</td>
+                </tr>
                 {% endfor %}
-
-            </div>
+              </tbody>
+            </table>
+          </div>
         </div>
-    </section>
-    <!-- Chart Test -->
-    <section class="container">
-        <div class="card mt-4">
-            <div class="card-body">
-                <h5>Monthly Expense Breakdown</h5>
+      </div>
+    </div>
+  </section>
+  <!-- Recent income -->
+  <section class="container">
+    <div class="mt-5">
+      <h3 class="mb-3">Recent Incomes</h3>
 
-                <div style="max-width: 400px; margin: auto;">
-                    <canvas id="expenseChart"></canvas>
-                </div>
-            </div>
+      <div class="card shadow-sm border-1">
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table align-middle table-bordered">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Source</th>
+                  <th>Description</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {% for income in recent_incomes %}
+                <tr>
+                  <td>{{ income.date }}</td>
+                  <td>{{ income.source }}</td>
+                  <td>{{ income.description }}</td>
+                  <td>₹{{ income.amount }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
+  <!-- Monthly -->
+  <section class="container py-5">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card shadow-sm border-1">
+          <div class="card-body">
+            <h5>Monthly Income</h5>
+            <h3>₹{{ monthly_income_total }}</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm border-1">
+          <div class="card-body">
+            <h5>Monthly Expenses</h5>
+            <h3>₹{{ monthly_expenses_total }}</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm border-1">
+          <div class="card-body">
+            <h5>Monthly Savings</h5>
+            <h3>₹{{ monthly_savings }}</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Category Breakdown -->
+  <section class="container">
+    <div class="card mt-4 shadow-sm border-1">
+      <div class="card-body">
+        <h5>Monthly Expense Breakdown</h5>
+
+        {% for category, amount in monthly_category_total.items() %}
+        <div class="d-flex justify-content-between">
+          <span>{{ category }}</span>
+          <span>₹{{ amount }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  <!-- Chart Test -->
+  <section class="container">
+    <div class="card mt-4">
+      <div class="card-body">
+        <h5>Monthly Expense Breakdown</h5>
+
+        <div style="max-width: 400px; margin: auto">
+          <canvas id="expenseChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Budget -->
+  <section class="container">
+    <hr class="my-4" />
+
+    <h4>Budget Status</h4>
+
+    {% set total_budget = budget_status | sum(attribute="amount") %} {% set
+    total_spent = budget_status | sum(attribute="spent") %} {% set
+    total_remaining = total_budget - total_spent %}
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <strong>Total Budget:</strong> ₹{{ total_budget }}<br />
+        <strong>Total Spent:</strong> ₹{{ total_spent }}<br />
+        <strong>Total Remaining:</strong> ₹{{ total_remaining }}<br />
+        <strong>Total Usage:</strong>
+        {{ "%.1f"|format((total_spent / total_budget * 100) if total_budget > 0
+        else 0) }}% {% set total_progress = [total_spent / total_budget * 100,
+        100] | min if total_budget > 0 else 0 %}
+        <div class="progress mt-2" style="height: 10px">
+        <div
+          class="progress-bar"
+          role="progressbar"
+          style="width: {{ total_progress }}%;"
+        ></div>
+      </div>
+      </div>
+    </div>
+
+    {% for item in budget_status %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <div class="d-flex justify-content-between">
+          <strong>{{ item.category }}</strong>
+          <span>Budget: ₹{{ item.amount }}</span>
+        </div>
+
+        <div class="mt-2">Spent: ₹{{ item.spent }}</div>
+
+        <div class="progress mt-2" style="height: 10px">
+          <div
+            class="progress-bar {% if item.percentage >= 100 %}bg-danger {% elif item.percentage >= 80 %}bg-warning {% endif %}"
+            role="progressbar"
+            style="width: {{ item.progress_percentage }}%;"
+          ></div>
+        </div>
+
+        <small class="text-muted">
+          {{ "%.1f"|format(item.percentage) }}% used
+        </small>
+
+        {% if item.percentage >= 100 %}
+        <div class="alert alert-danger mt-2 mb-0">
+          Over budget by ₹{{ -item.remaining }}
+        </div>
+
+        {% elif item.percentage >= 80 %}
+        <div class="alert alert-warning mt-2 mb-0">
+          You have used {{ "%.1f"|format(item.percentage) }}% of this budget.
+        </div>
+        {% endif %}
+
+        <div>Remaining: ₹{{ item.remaining }}</div>
+      </div>
+    </div>
+    {% else %}
+    <p class="text-muted">No budgets set yet.</p>
+    {% endfor %}
+  </section>
 </div>
 <!-- JS -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-    const categories = {{ monthly_categories | tojson }};
-    const amounts = {{ monthly_amounts | tojson }};
+  const categories = {{ monthly_categories | tojson }};
+  const amounts = {{ monthly_amounts | tojson }};
 
-    const ctx = document.getElementById("expenseChart");
+  const ctx = document.getElementById("expenseChart");
 
-    new Chart(ctx, {
-        type: "doughnut",
+  new Chart(ctx, {
+      type: "doughnut",
 
-        data: {
-            labels: categories,
+      data: {
+          labels: categories,
 
-            datasets: [{
-                data: amounts
-            }]
-        },
+          datasets: [{
+              data: amounts
+          }]
+      },
 
-        options: {
-            responsive: true
-        }
-    });
+      options: {
+          responsive: true
+      }
+  });
 </script>
 {% endblock %}
-

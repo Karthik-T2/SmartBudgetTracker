@@ -48,6 +48,10 @@
                         class="btn btn-sm btn-outline-danger">
                         Delete
                     </a>
+                    <a href="{{ url_for('budget.edit_budget', budget_id=budget.id) }}"
+                        class="btn btn-sm btn-outline-primary">
+                        Edit
+                    </a>
                 </div>
             </div>
             {% else %}
