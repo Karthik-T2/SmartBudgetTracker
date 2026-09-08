@@ -132,6 +132,17 @@
       </div>
     </div>
   </section>
+  <!-- Monthly highest pending -->
+  <section class="container">
+    {% if highest_spending_category %}
+    <div class="card mt-3">
+      <div class="card-body">
+        <strong>Highest Spending:</strong>
+        {{ highest_spending_category }} — ₹{{ highest_spending_amount }}
+      </div>
+    </div>
+    {% endif %}
+  </section>
   <!-- Category Breakdown -->
   <section class="container">
     <div class="card mt-4 shadow-sm border-1">
@@ -158,6 +169,17 @@
         </div>
       </div>
     </div>
+
+    <div class="card mt-4">
+      <div class="card-body">
+        <h5>Monthly Summary</h5>
+
+        <div style="max-width: 400px; margin: auto">
+          <canvas id="monthlySummaryChart"></canvas>
+        </div>
+      </div>
+    </div>
+
   </section>
   <!-- Budget -->
   <section class="container">
@@ -171,20 +193,33 @@
 
     <div class="card mb-3">
       <div class="card-body">
-        <strong>Total Budget:</strong> ₹{{ total_budget }}<br />
+        <strong>Total Budget:</strong> ₹{{ total_budget }} <br />
         <strong>Total Spent:</strong> ₹{{ total_spent }}<br />
         <strong>Total Remaining:</strong> ₹{{ total_remaining }}<br />
         <strong>Total Usage:</strong>
         {{ "%.1f"|format((total_spent / total_budget * 100) if total_budget > 0
-        else 0) }}% {% set total_progress = [total_spent / total_budget * 100,
-        100] | min if total_budget > 0 else 0 %}
+        else 0) }}% 
+        {% set total_progress = [total_spent / total_budget * 100,
+        100] | min if total_budget > 0 else 0 %} 
+
+        {% set remaining_percentage =
+        100 - (total_spent / total_budget * 100) if total_budget > 0 else 0 %}
+        {% if remaining_percentage < 0 %}
+        <strong>Over Budget:</strong>
+        {{ "%.1f"|format(-remaining_percentage) }}% {% else %}
+        <strong>Remaining:</strong>
+        {{ "%.1f"|format(remaining_percentage) }}% {% endif %}
+
+        <strong>Savings Rate:</strong>
+        {{ "%.1f"|format(monthly_savings_rate) }}%
+
         <div class="progress mt-2" style="height: 10px">
-        <div
-          class="progress-bar"
-          role="progressbar"
-          style="width: {{ total_progress }}%;"
-        ></div>
-      </div>
+          <div
+            class="progress-bar"
+            role="progressbar"
+            style="width: {{ total_progress }}%;"
+          ></div>
+        </div>
       </div>
     </div>
 
@@ -232,11 +267,18 @@
 <!-- JS -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
+  // expense chart
   const categories = {{ monthly_categories | tojson }};
   const amounts = {{ monthly_amounts | tojson }};
+  // monthly chart
+  const monthlyIncomeTotal = {{monthly_income_total | tojson}};
+  const monthlyExpenseTotal = {{monthly_expenses_total | tojson}};
+  const monthlySavings = {{monthly_savings | tojson}};
 
+  
   const ctx = document.getElementById("expenseChart");
-
+  const ctx2 = document.getElementById("monthlySummaryChart")
+  // expense chart
   new Chart(ctx, {
       type: "doughnut",
 
@@ -252,5 +294,22 @@
           responsive: true
       }
   });
+  // monthly chart
+  new Chart(ctx2, {
+    type: "bar",
+
+    data: {
+      labels: ["Income","Expenses","Savings"],
+
+      datasets: [{
+        label: "Monthly Summary",
+        data: [monthlyIncomeTotal, monthlyExpenseTotal, monthlySavings]
+      }]
+    },
+
+    options: {
+      responsive: true
+    }
+  })
 </script>
 {% endblock %}

@@ -49,6 +49,8 @@ def dashboard_page():
     
     monthly_savings = monthly_income_total - monthly_expenses_total
     
+    monthly_savings_rate = ((monthly_savings/monthly_income_total) * 100 if monthly_income_total > 0 else 0)
+    
     monthly_category_total = {}
     
     for expense in monthly_expenses:
@@ -60,6 +62,13 @@ def dashboard_page():
     
     monthly_categories = list(monthly_category_total.keys())
     monthly_amounts = list(monthly_category_total.values())
+    
+    highest_spending_category = None
+    hight_spending_amount = 0
+    
+    if monthly_category_total:
+        highest_spending_category = max(monthly_category_total,key=monthly_category_total.get)
+        hight_spending_amount = monthly_category_total[highest_spending_category]
 
     budget_status = []
     
@@ -95,4 +104,7 @@ def dashboard_page():
         monthly_category_total = monthly_category_total,
         monthly_categories = monthly_categories,
         monthly_amounts = monthly_amounts,
-        budget_status = budget_status)
+        budget_status = budget_status,
+        highest_spending_amount = hight_spending_amount,
+        highest_spending_category = highest_spending_category,
+        monthly_savings_rate = monthly_savings_rate)
