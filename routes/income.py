@@ -14,16 +14,39 @@ def add_income():
     if "user_id" not in session:
         flash("Please log in first.", "warning")
         return redirect(url_for("auth.login"))
+    
+    user_id = session["user_id"]
 
     if request.method == 'POST':
-        amount = request.form["amount"]
-        source = request.form["source"]
-        description = request.form["description"]
-        date = request.form["date"]
+        
+        try:
+            amount = float(request.form.get("amount"))
+        except ValueError:
+            flash("Please enter a valid amount.", "danger")
+            return redirect(url_for("income.add_income"))
+        if amount <=0:
+            flash("Amount must be greater than 0", "danger")
+            return redirect(url_for("income.add_income"))
+        
+        source = request.form.get("source")
+        if not source:
+            flash("Please select a source.", "danger")
+            return redirect(url_for("income.add_income"))
+        
+        description = request.form.get("description", "")
+        
+        date = request.form.get("date")
+        if not date:
+            flash("Please select a date", "danger")
+            return redirect(url_for("income.add_income"))
 
-        income_date = datetime.strptime(date, "%Y-%m-%d").date()
+        try:
+            income_date = datetime.strptime(date, "%Y-%m-%d").date()
+        except ValueError:
+            flash("Please enter a valid date", "danger")
+            return redirect(url_for("income.add_income"))
 
-        new_income = Income(amount = amount,source = source, description = description, date = income_date, user_id = session["user_id"])
+        new_income = Income(amount = amount,source = source, description = description, date = income_date, user_id = user_id)
         db.session.add(new_income)
         db.session.commit()
 
@@ -38,8 +61,10 @@ def delete_income(income_id):
     if "user_id" not in session:
         flash("Please log in first.","warning")
         return redirect(url_for("auth.login"))
+    
+    user_id = session["user_id"]
 
-    income = Income.query.filter_by(id = income_id, user_id = session["user_id"]).first()
+    income = Income.query.filter_by(id = income_id, user_id = user_id).first()
 
     if income is None:
         flash("Income not found.", "danger")
@@ -57,20 +82,42 @@ def edit_income(income_id):
     if "user_id" not in session:
         flash("Please log in first.", "warning")
         return redirect(url_for("auth.login"))
+    
+    user_id = session["user_id"]
 
-    income = Income.query.filter_by(id = income_id, user_id = session["user_id"]).first()
+    income = Income.query.filter_by(id = income_id, user_id = user_id).first()
 
     if income is None:
         flash("Income not found.", "warning")
         return redirect(url_for("transactions.transaction_history"))
 
     if request.method == 'POST':
-        amount = request.form["amount"]
-        source = request.form["source"]
-        description = request.form["description"]
-        date = request.form["date"]
+        try:
+            amount = float(request.form.get("amount"))
+        except ValueError:
+            flash("Please enter a valid amount.", "danger")
+            return redirect(url_for("income.edit_income", income_id=income_id))        
+        if amount <=0:
+            flash("Amount must be greater than zero.", "danger")
+            return redirect(url_for("income.edit_income", income_id=income_id))
+            
+        source = request.form.get("source")
+        if not source:
+            flash("Please select a source.", "danger")
+            return redirect(url_for("income.edit_income", income_id=income_id))
+        
+        description = request.form.get("description", "")
+        
+        date = request.form.get("date")
+        if not date:
+            flash("Please select a date", "danger")
+            return redirect(url_for("income.edit_income", income_id=income_id))
 
-        income_date = datetime.strptime(date, "%Y-%m-%d").date()
+        try:
+            income_date = datetime.strptime(date, "%Y-%m-%d").date()
+        except ValueError:
+            flash("Please select a valid date", "danger")
+            return redirect(url_for("income.edit_income", income_id=income_id))
 
         income.amount = amount
         income.source = source

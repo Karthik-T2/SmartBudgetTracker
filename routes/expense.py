@@ -14,15 +14,38 @@ def add_expense():
         flash("Please log in first.", "warning")
         return redirect(url_for("auth.login"))
     
+    user_id = session["user_id"]
+    
     if request.method == 'POST':
-        amount = request.form["amount"]
-        category = request.form["category"]
-        description = request.form["description"]
-        date = request.form["date"]
+        
+        try:
+            amount = float(request.form.get("amount"))
+        except ValueError:
+            flash("Please enter a valid amount.", "danger")
+            return redirect(url_for("expense.add_expense"))
+        if amount <= 0:
+            flash("Amount must be greater than zero.", "danger")
+            return redirect(url_for("expense.add_expense"))
+        
+        category = request.form.get("category")
+        if not category:
+            flash("Please select a category.", "danger")
+            return redirect(url_for("expense.add_expense"))
+        
+        description = request.form.get("description", "")
+        
+        date = request.form.get("date")
+        if not date:
+            flash("Please select a date.", "danger")
+            return redirect(url_for("expense.add_expense"))
 
-        expense_date = datetime.strptime(date, "%Y-%m-%d").date()
-
-        new_expense = Expense(amount = amount, category = category, description = description, date = expense_date, user_id = session["user_id"])
+        try:
+            expense_date = datetime.strptime(date, "%Y-%m-%d").date()
+        except ValueError:
+            flash("Please enter a valid date." "danger")
+            return redirect(url_for("expense.add_expense"))
+        
+        new_expense = Expense(amount = amount, category = category, description = description, date = expense_date, user_id = user_id)
         db.session.add(new_expense)
         db.session.commit()
 
@@ -35,10 +58,12 @@ def add_expense():
 @expense.route("/expense/delete/<int:expense_id>")
 def delete_expense(expense_id):
     if "user_id" not in session:
-        flash("Please log in first." "warning")
+        flash("Please log in first.","warning")
         return redirect(url_for("auth.login"))
+    
+    user_id = session["user_id"]
 
-    expense = Expense.query.filter_by(id = expense_id, user_id = session["user_id"]).first()
+    expense = Expense.query.filter_by(id = expense_id, user_id = user_id).first()
 
     if expense is None:
         flash("Expense not found.","danger")
@@ -55,19 +80,43 @@ def edit_expense(expense_id):
     if "user_id" not in session:
             flash("Please log in first.", "warning")
             return redirect(url_for("auth.login"))
+        
+    user_id = session["user_id"]
     
-    expense = Expense.query.filter_by(id = expense_id, user_id = session["user_id"]).first()
+    expense = Expense.query.filter_by(id = expense_id, user_id = user_id).first()
 
     if expense is None:
         flash("Expense not found.","danger")
         return redirect(url_for("transactions.transaction_history"))
 
     if request.method == 'POST':
-        amount = request.form["amount"]
-        category = request.form["category"]
-        description = request.form["description"]
-        date = request.form["date"]
-        expense_date = datetime.strptime(date, "%Y-%m-%d").date()
+        
+        try:
+            amount = request.form.get("amount")
+        except ValueError:
+            flash("Please enter a valid amount.", "danger")
+            return redirect(url_for("expense.edit_expense", expense_id = expense_id))
+        if amount <= 0:
+            flash("Amount must be greater than 0.", "danger")
+            return redirect(url_for("expense.edit_expense", expense_id = expense_id))
+        
+        category = request.form.get("category")
+        if not category:
+            flash("Please select a category.", "danger")
+            return redirect(url_for("expense.edit_expense", expense_id = expense_id))
+        
+        description = request.form.get("description")
+        
+        date = request.form.get("date")
+        if not date:
+            flash("Please select a date.", "danger")
+            return redirect(url_for("expense.edit_expense", expense_id = expense_id))
+        
+        try:
+            expense_date = datetime.strptime(date, "%Y-%m-%d").date()
+        except ValueError:
+            flash("Please enter a valid date.", "danger")
+            return redirect(url_for("expense.edit_expense", expense_id = expense_id))
 
         expense.amount = amount
         expense.category = category
