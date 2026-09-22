@@ -3,12 +3,12 @@
 {% block content %}
 <div class="content d-flex justify-content-center align-items-center min-vh-100">
     <div class="">
-        <h1 class="text-center display-3 fw-bold">Smart Budget Tracker</h1>
-    <p class="text-center">
+        <h1 class="text-center display-3 fw-bold dark-text">Smart Budget Tracker</h1>
+    <p class="text-center secondary-text">
         Manage your finances intelligently with AI-powered insights and predictions.
     </p>
     <div class="d-flex justify-content-center">
-        <a href="#" class="btn btn-primary">Get Started</a>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-scaled">Get Started</a>
     </div>
     </div>
 </div>

@@ -9,8 +9,13 @@ auth = Blueprint("auth",__name__)
 @auth.route("/login", methods = ['GET','POST'])
 def login():
     if request.method == 'POST':
-                email = request.form["email"]
-                password = request.form["password"]
+        
+                email = request.form.get("email").strip().lower()
+                password = request.form.get("password")
+                
+                if not email or not password:
+                    flash("Please enter both email and password.", "danger")
+                    return redirect(url_for("auth.login"))
         
                 user = User.query.filter_by(email=email).first()
                 
@@ -31,11 +36,33 @@ def login():
 
 @auth.route("/register", methods = ['GET','POST'])
 def register():
+    
     if request.method == 'POST':
-        name = request.form["name"]
-        email = request.form["email"]
-        password = request.form["password"]
-        confirm_password = request.form["confirm-password"]
+        
+        name = request.form.get("name", "").strip()
+        if not name:
+            flash("Please enter your name.", "danger")
+            return redirect(url_for("auth.register"))
+        
+        email = request.form.get("email", "").strip().lower()
+        if not email:
+            flash("Please enter your email.", "danger")
+            return redirect(url_for("auth.register"))
+        
+        if "@" not in email or "." not in email.split("@")[-1]:
+            flash("Please enter a valid email address.", "danger")
+            return redirect(url_for("auth.register"))
+        
+        password = request.form.get("password")
+        confirm_password = request.form.get("confirm-password", "")
+        
+        if not password:
+            flash("Please enter a password.", "danger")
+            return redirect(url_for("auth.register"))
+        
+        if len(password) < 6:
+            flash("Password must be at least 6 characters long.", "danger")
+            return redirect(url_for("auth.register"))
 
         if password != confirm_password:
             flash("Passwords do not match.", "danger")
@@ -51,7 +78,7 @@ def register():
         user = User(name = name,email = email,password = hashed_password) 
         db.session.add(user)
         db.session.commit()
-
+        
         flash("Account created successfully!", "success")
         return redirect(url_for("auth.login"))
     

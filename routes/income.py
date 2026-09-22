@@ -21,7 +21,7 @@ def add_income():
         
         try:
             amount = float(request.form.get("amount"))
-        except ValueError:
+        except (ValueError,TypeError):
             flash("Please enter a valid amount.", "danger")
             return redirect(url_for("income.add_income"))
         if amount <=0:

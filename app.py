@@ -1,5 +1,5 @@
 from flask import Flask
-
+import os
 from database.db import db
 from routes.auth import auth
 from routes.dashboard import dashboard
@@ -11,6 +11,15 @@ from routes.budget import budget
 
 
 app = Flask(__name__)
+
+# Configs
+app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///budget.db"
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-secret-key")
+
+# Extensions
+db.init_app(app)
+
 # Registering blueprint
 app.register_blueprint(home)
 app.register_blueprint(auth)
@@ -20,12 +29,6 @@ app.register_blueprint(income)
 app.register_blueprint(transactions)
 app.register_blueprint(budget)
 
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///budget.db"
-app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
-app.config["SECRET_KEY"] = "change-this-to-a-random-secret-key"
-
-
-db.init_app(app)
 
 
 if __name__ == "__main__":
