@@ -58,7 +58,7 @@ body {
     border-radius: 16px;
     padding: 0.5rem;
     background-color: #ffffff;
-    border: 1px solid #E5E7EB;
+    /* border: 1px solid #E5E7EB; */
 }
 
 @media (min-width: 991px) {
@@ -106,7 +106,24 @@ a:hover .bi-house::before {
   content: "\F424";
 }
 
-/* Index.HTML */
-.content {
-  
+.bi-building-dash::before {
+  content: "\F869";
 }
+
+a:hover .bi-building-dash::before {
+  content: "\F86E";
+}
+
+.bi-receipt::before {
+  content: "\F50F";
+}
+
+a:hover .bi-receipt::before {
+  content: "\F50E";
+}
+
+a:hover .fa-arrow-right-from-bracket {
+  animation: fa-shake 1s infinite linear;
+}   
+/* Nav Bar icons changes end */
+/* Index.HTML */

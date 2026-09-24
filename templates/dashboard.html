@@ -1,4 +1,6 @@
-{% extends 'base.html' %} {% block content %}
+{% extends 'base.html' %} 
+
+{% block content %}
 <div class="min-vh-100">
   <!-- Income,Expense,Balance -->
   <div class="container py-5">
@@ -6,7 +8,7 @@
 
     <div class="row g-4">
       <div class="col-md-4">
-        <div class="card shadow-sm border-1">
+        <div class="card shadow-sm border-1 rounded-4">
           <div class="card-body">
             <h6 class="text-muted">Total Income</h6>
             <h2 class="fw-bold">₹{{ total_income }}</h2>
@@ -15,7 +17,7 @@
       </div>
 
       <div class="col-md-4">
-        <div class="card shadow-sm border-1">
+        <div class="card shadow-sm border-1 rounded-4">
           <div class="card-body">
             <h6 class="text-muted">Total Expenses</h6>
             <h2 class="fw-bold">₹{{ total_expense }}</h2>
@@ -24,7 +26,7 @@
       </div>
 
       <div class="col-md-4">
-        <div class="card shadow-sm border-1">
+        <div class="card shadow-sm border-1 rounded-4">
           <div class="card-body">
             <h6 class="text-muted">Balance</h6>
             <h2 class="fw-bold">₹{{ balance }}</h2>
@@ -35,13 +37,13 @@
   </div>
   <!-- Recent expense -->
   <section class="container">
-    <div class="mt-5">
+    <div>
       <h3 class="mb-3">Recent Expenses</h3>
 
-      <div class="card shadow-sm border-1">
+      <div class="card shadow-sm border-1 rounded-4">
         <div class="card-body">
           <div class="table-responsive">
-            <table class="table align-middle table-bordered">
+            <table class="table align-middle">
               <thead>
                 <tr>
                   <th>Date</th>
@@ -72,10 +74,10 @@
     <div class="mt-5">
       <h3 class="mb-3">Recent Incomes</h3>
 
-      <div class="card shadow-sm border-1">
+      <div class="card shadow-sm border-1 rounded-4">
         <div class="card-body">
           <div class="table-responsive">
-            <table class="table align-middle table-bordered">
+            <table class="table align-middle">
               <thead>
                 <tr>
                   <th>Date</th>
@@ -105,7 +107,7 @@
   <section class="container py-5">
     <div class="row g-4">
       <div class="col-md-4">
-        <div class="card shadow-sm border-1">
+        <div class="card shadow-sm border-1 rounded-4">
           <div class="card-body">
             <h5>Monthly Income</h5>
             <h3>₹{{ monthly_income_total }}</h3>
@@ -114,7 +116,7 @@
       </div>
 
       <div class="col-md-4">
-        <div class="card shadow-sm border-1">
+        <div class="card shadow-sm border-1 rounded-4">
           <div class="card-body">
             <h5>Monthly Expenses</h5>
             <h3>₹{{ monthly_expenses_total }}</h3>
@@ -123,7 +125,7 @@
       </div>
 
       <div class="col-md-4">
-        <div class="card shadow-sm border-1">
+        <div class="card shadow-sm border-1 rounded-4">
           <div class="card-body">
             <h5>Monthly Savings</h5>
             <h3>₹{{ monthly_savings }}</h3>
@@ -135,7 +137,7 @@
   <!-- Monthly highest pending -->
   <section class="container">
     {% if highest_spending_category %}
-    <div class="card mt-3">
+    <div class="card mt-3 rounded-4">
       <div class="card-body">
         <strong>Highest Spending:</strong>
         {{ highest_spending_category }} — ₹{{ highest_spending_amount }}
@@ -145,7 +147,7 @@
   </section>
   <!-- Category Breakdown -->
   <section class="container">
-    <div class="card mt-4 shadow-sm border-1">
+    <div class="card mt-4 shadow-sm border-1 rounded-4">
       <div class="card-body">
         <h5>Monthly Expense Breakdown</h5>
 
@@ -160,7 +162,7 @@
   </section>
   <!-- Chart Test -->
   <section class="container">
-    <div class="card mt-4">
+    <div class="card mt-4 rounded-4">
       <div class="card-body">
         <h5>Monthly Expense Breakdown</h5>
 
@@ -170,7 +172,7 @@
       </div>
     </div>
 
-    <div class="card mt-4">
+    <div class="card mt-4 rounded-4">
       <div class="card-body">
         <h5>Monthly Summary</h5>
 
@@ -191,7 +193,7 @@
     {% set total_spent = budget_status | sum(attribute="spent") %} 
     {% set total_remaining = total_budget - total_spent %}
 
-    <div class="card mb-3">
+    <div class="card mb-3 rounded-4">
       <div class="card-body">
         <strong>Total Budget:</strong> ₹{{ total_budget }} <br />
         <strong>Total Spent:</strong> ₹{{ total_spent }}<br />
@@ -226,7 +228,7 @@
     </div>
 
     {% for item in budget_status %}
-    <div class="card mb-3">
+    <div class="card mb-3 rounded-4">
       <div class="card-body">
         <div class="d-flex justify-content-between">
           <strong>{{ item.category }}</strong>
