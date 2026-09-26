@@ -2,80 +2,115 @@
 
 {% block content %}
 
-<div class="container py-5">
 
-    <h1 class="mb-4">Transaction History</h1>
+<div class="dashboard-layout">
+    <!-- sidebar -->
+    <div class="dashboard-sidebar">
+        <div class="sidebar-brand">
+            <i class="bi bi-wallet2"></i>
+            <a href="{{ url_for('home.home_page') }}" class="navbar-brand fw-bold">LOGO</a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard.dashboard_page') }}" class="sidebar-link">
+                <i class="bi bi-grid-1x2-fill"></i>
+                Dashboard
+            </a>
 
-    <div class="card shadow-sm border-1 rounded-4">
-        <div class="card-body">
+            <a href="{{ url_for('transactions.transaction_history') }}" class="sidebar-link">
+                <i class="bi bi-receipt"></i>
+                Transactions
+            </a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-primary btn-scaled rounded-pill">
+                Logout
+                <i class="fa-solid fa-arrow-right-from-bracket fa-sm"></i>
+                <!-- <i class="fa-solid fa-arrow-right-from-bracket fa-flip"></i> -->
+            </a>
+        </div>
+    </div>
+    <!-- Main transaction board -->
+    <main class="dashboard-main">
+        <div class="py-5">
 
-            <div class="table-responsive">
+            <h1 class="mb-4">Transaction History</h1>
 
-                <table class="table align-middle">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body">
 
-                    <thead>
-                        <tr>
-                            <th>Date</th>
-                            <th>Type</th>
-                            <th>Category / Source</th>
-                            <th>Description</th>
-                            <th>Amount</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
+                    <div class="table-responsive">
 
-                    <tbody>
+                        <table class="table align-middle">
 
-                        {% for transaction in transactions %}
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Category / Source</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
 
-                        <tr>
-                            <td>{{ transaction.date }}</td>
-                            <td>{{ transaction.type }}</td>
-                            <td>{{ transaction.category }}</td>
-                            <td>{{ transaction.description }}</td>
+                            <tbody>
 
-                            <td>
-                                {% if transaction.type == "Expense" %}
-                                <i class="fa-solid fa-arrow-trend-down fa-sm mx-1" style="color: rgb(255, 0, 0);"></i>₹{{ transaction.amount }}
-                                {% else %}
-                                <i class="fa-solid fa-arrow-trend-up fa-sm mx-1" style="color: rgb(64, 255, 11);"></i>{{ transaction.amount }}
-                                {% endif %}
-                            </td>
-                            <td>
-                                {% if transaction.type == "Expense" %}
-                                <a href="{{ url_for('expense.delete_expense', expense_id = transaction.id )}}"
-                                    class="btn btn-sm btn-outline-danger btn-scaled">
-                                    Delete
-                                </a>
-                                <a href="{{ url_for('expense.edit_expense', expense_id = transaction.id) }}" class="btn btn-sm btn-outline-primary btn-scaled">
-                                    Edit
-                                </a>
-                                {% else %}
-                                <a href="{{ url_for('income.delete_income', income_id = transaction.id) }}"
-                                    class="btn btn-sm btn-outline-danger btn-scaled">
-                                    Delete
-                                </a>
+                                {% for transaction in transactions %}
 
-                                <a href="{{ url_for('income.edit_income', income_id = transaction.id) }}"
-                                    class="btn btn-sm btn-outline-primary btn-scaled">
-                                    Edit
-                                </a>
+                                <tr>
+                                    <td>{{ transaction.date }}</td>
+                                    <td>{{ transaction.type }}</td>
+                                    <td>{{ transaction.category }}</td>
+                                    <td>{{ transaction.description }}</td>
 
-                                {% endif%}
-                            </td>
-                        </tr>
+                                    <td>
+                                        {% if transaction.type == "Expense" %}
+                                        <i class="fa-solid fa-arrow-trend-down fa-sm mx-1"
+                                            style="color: rgb(255, 0, 0);"></i>₹{{ transaction.amount }}
+                                        {% else %}
+                                        <i class="fa-solid fa-arrow-trend-up fa-sm mx-1"
+                                            style="color: rgb(64, 255, 11);"></i>{{
+                                        transaction.amount }}
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if transaction.type == "Expense" %}
+                                        <a href="{{ url_for('expense.delete_expense', expense_id = transaction.id )}}"
+                                            class="btn btn-sm btn-outline-danger btn-scaled">
+                                            Delete
+                                        </a>
+                                        <a href="{{ url_for('expense.edit_expense', expense_id = transaction.id) }}"
+                                            class="btn btn-sm btn-outline-primary btn-scaled">
+                                            Edit
+                                        </a>
+                                        {% else %}
+                                        <a href="{{ url_for('income.delete_income', income_id = transaction.id) }}"
+                                            class="btn btn-sm btn-outline-danger btn-scaled">
+                                            Delete
+                                        </a>
 
-                        {% endfor %}
+                                        <a href="{{ url_for('income.edit_income', income_id = transaction.id) }}"
+                                            class="btn btn-sm btn-outline-primary btn-scaled">
+                                            Edit
+                                        </a>
 
-                    </tbody>
+                                        {% endif%}
+                                    </td>
+                                </tr>
 
-                </table>
+                                {% endfor %}
 
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
             </div>
 
         </div>
-    </div>
-
+    </main>
 </div>
 
 {% endblock %}

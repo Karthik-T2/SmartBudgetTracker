@@ -92,7 +92,7 @@ def edit_expense(expense_id):
     if request.method == 'POST':
         
         try:
-            amount = request.form.get("amount")
+            amount = float(request.form.get("amount"))
         except ValueError:
             flash("Please enter a valid amount.", "danger")
             return redirect(url_for("expense.edit_expense", expense_id = expense_id))
